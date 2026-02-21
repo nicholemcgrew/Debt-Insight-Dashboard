@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 7%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 160 60% 45%;
+    --primary-foreground: 220 20% 7%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 220 15% 14%;
+    --muted-foreground: 215 15% 50%;
+
+    --accent: 35 90% 55%;
+    --accent-foreground: 220 20% 7%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 160 60% 45%;
+
+    --radius: 0.75rem;
+
+    --chart-1: 160 60% 45%;
+    --chart-2: 200 70% 50%;
+    --chart-3: 35 90% 55%;
+    --chart-4: 280 60% 55%;
+    --chart-5: 0 70% 55%;
+    --chart-6: 45 80% 50%;
+
+    --kpi-world: 200 70% 50%;
+    --kpi-us: 160 60% 45%;
+    --kpi-gov: 35 90% 55%;
+    --kpi-household: 280 60% 55%;
+
+    --positive: 160 60% 45%;
+    --negative: 0 70% 55%;
+    --warning: 35 90% 55%;
+
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 160 60% 45%;
+    --sidebar-primary-foreground: 220 20% 7%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 210 20% 80%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 160 60% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-kpi-world {
+    color: hsl(var(--kpi-world));
+  }
+  .text-kpi-us {
+    color: hsl(var(--kpi-us));
+  }
+  .text-kpi-gov {
+    color: hsl(var(--kpi-gov));
+  }
+  .text-kpi-household {
+    color: hsl(var(--kpi-household));
+  }
+  .bg-kpi-world\/10 {
+    background-color: hsl(var(--kpi-world) / 0.1);
+  }
+  .bg-kpi-us\/10 {
+    background-color: hsl(var(--kpi-us) / 0.1);
+  }
+  .bg-kpi-gov\/10 {
+    background-color: hsl(var(--kpi-gov) / 0.1);
+  }
+  .bg-kpi-household\/10 {
+    background-color: hsl(var(--kpi-household) / 0.1);
+  }
+  .border-kpi-world\/20 {
+    border-color: hsl(var(--kpi-world) / 0.2);
+  }
+  .border-kpi-us\/20 {
+    border-color: hsl(var(--kpi-us) / 0.2);
+  }
+  .border-kpi-gov\/20 {
+    border-color: hsl(var(--kpi-gov) / 0.2);
+  }
+  .border-kpi-household\/20 {
+    border-color: hsl(var(--kpi-household) / 0.2);
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+  }
+  .text-positive {
+    color: hsl(var(--positive));
+  }
+  .text-negative {
+    color: hsl(var(--negative));
+  }
+}
