@@ -2,10 +2,12 @@ import { KpiCard } from "@/components/KpiCard";
 import { HouseholdBreakdown } from "@/components/HouseholdBreakdown";
 import { DebtTrendChart } from "@/components/DebtTrendChart";
 import { DebtReductionSimulator } from "@/components/DebtReductionSimulator";
-import { DebtClock } from "@/components/DebtClock";
+// import { DebtClock } from "@/components/DebtClock";
 import { HouseholdDebtImpact } from "@/components/HouseholdDebtImpact";
+import { SavingsStrategies } from "@/components/SavingsStrategies";
+import { DebtFreedomTimeline } from "@/components/DebtFreedomTimeline";
 import { kpiCards } from "@/data/debtData";
-import { Activity } from "lucide-react";
+import { Home } from "lucide-react";
 
 const Index = () => {
   return (
@@ -13,24 +15,24 @@ const Index = () => {
       {/* Header */}
       <header className="flex items-center gap-3 mb-8">
         <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-          <Activity className="w-4.5 h-4.5 text-primary" />
+          <Home className="w-4.5 h-4.5 text-primary" />
         </div>
         <div>
           <h1 className="text-foreground font-semibold text-lg tracking-tight">
-            Debt Monitor
+            Household Debt Freedom
           </h1>
           <p className="text-muted-foreground text-xs">
-            Global & US debt metrics — Updated Feb 2026
+            Your path to financial freedom — Data as of Feb 2026
           </p>
         </div>
       </header>
 
-      {/* Debt Clock */}
-      <div className="mb-6">
+      {/* Debt Clock — context for urgency */}
+      {/* <div className="mb-6">
         <DebtClock />
-      </div>
+      </div> */}
 
-      {/* KPI Cards */}
+      {/* KPI Cards — household focused */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {kpiCards.map((card, i) => (
           <KpiCard key={card.label} {...card} delay={i * 100} />
@@ -47,19 +49,29 @@ const Index = () => {
         </div>
       </div>
 
-      {/* National Debt Reduction Simulator */}
+      {/* Actionable Savings Strategies */}
+      <div className="mb-6">
+        <SavingsStrategies />
+      </div>
+
+      {/* What Reducing Your Debt Would Do — micro scale */}
+      <div className="mb-6">
+        <HouseholdDebtImpact />
+      </div>
+
+      {/* National Debt Reduction — macro context */}
       <div className="mb-6">
         <DebtReductionSimulator />
       </div>
 
-      {/* Household Debt Impact - Micro Scale */}
-      <HouseholdDebtImpact />
+      {/* Freedom Timeline — health, longevity, life goals */}
+      <DebtFreedomTimeline />
 
       {/* Footer */}
       <footer className="mt-8 text-center">
         <p className="text-[10px] text-muted-foreground">
-          Data sourced from IMF, US Treasury, Federal Reserve • Feb 2026
-          estimates for illustrative purposes
+          Data sourced from Federal Reserve, US Treasury, Bureau of Labor
+          Statistics • Feb 2026 estimates for illustrative purposes
         </p>
       </footer>
     </div>

@@ -1,13 +1,13 @@
 export const kpiCards = [
   {
-    label: "Global Debt",
-    value: 307,
-    unit: "T",
+    label: "Avg Household Debt",
+    value: 104.2,
+    unit: "K",
     prefix: "$",
-    change: +3.2,
-    color: "world" as const,
+    change: +1.7,
+    color: "household" as const,
     description:
-      "Total worldwide debt including government, corporate, and household",
+      "Average total debt per US household including mortgage, auto, and credit cards",
   },
   {
     label: "US National Debt",
@@ -16,25 +16,26 @@ export const kpiCards = [
     prefix: "$",
     change: +4.8,
     color: "us" as const,
-    description: "Total US federal government debt outstanding",
+    description: "Your share: ~$108K per person, ~$271K per taxpayer",
   },
   {
-    label: "US Gov Debt-to-GDP",
-    value: 123,
+    label: "Debt-to-Income Ratio",
+    value: 9.8,
     unit: "%",
     prefix: "",
-    change: +2.1,
+    change: +0.5,
     color: "gov" as const,
-    description: "Federal debt as percentage of gross domestic product",
+    description: "Average household debt payments as % of disposable income",
   },
   {
-    label: "Avg Household Debt",
-    value: 104.2,
+    label: "Avg Interest Paid",
+    value: 3.4,
     unit: "K",
     prefix: "$",
-    change: +1.7,
-    color: "household" as const,
-    description: "Average total debt per US household",
+    change: +6.2,
+    color: "world" as const,
+    description:
+      "Annual interest the average household pays on non-mortgage debt",
   },
 ];
 
@@ -72,15 +73,60 @@ export const householdDebtBreakdown = [
 ];
 
 export const debtTrendData = [
-  { year: "2018", world: 244, us: 21.5, household: 89.4 },
-  { year: "2019", world: 253, us: 23.2, household: 92.1 },
-  { year: "2020", world: 281, us: 27.7, household: 95.6 },
-  { year: "2021", world: 295, us: 29.6, household: 97.3 },
-  { year: "2022", world: 299, us: 31.4, household: 99.1 },
-  { year: "2023", world: 303, us: 34.0, household: 101.8 },
-  { year: "2024", world: 307, us: 35.5, household: 103.1 },
-  { year: "2025", world: 313, us: 36.2, household: 104.2 },
-  { year: "2026", world: 318, us: 37.1, household: 105.8 },
+  { year: "2018", household: 89.4, interest: 2.1 },
+  { year: "2019", household: 92.1, interest: 2.3 },
+  { year: "2020", household: 95.6, interest: 2.0 },
+  { year: "2021", household: 97.3, interest: 2.2 },
+  { year: "2022", household: 99.1, interest: 2.7 },
+  { year: "2023", household: 101.8, interest: 3.1 },
+  { year: "2024", household: 103.1, interest: 3.3 },
+  { year: "2025", household: 104.2, interest: 3.4 },
+  { year: "2026", household: 105.8, interest: 3.5 },
+];
+
+export const savingsStrategies = [
+  {
+    title: "50/30/20 Budget Rule",
+    description:
+      "Allocate 50% to needs, 30% to wants, and 20% to savings & debt payoff",
+    monthlySavings: 420,
+    difficulty: "Easy",
+  },
+  {
+    title: "Debt Avalanche Method",
+    description:
+      "Pay minimums on all debts, then throw extra at the highest-interest debt first",
+    monthlySavings: 280,
+    difficulty: "Medium",
+  },
+  {
+    title: "Refinance High-Interest Debt",
+    description:
+      "Consolidate credit cards at lower rates via personal loan or 0% APR transfer",
+    monthlySavings: 190,
+    difficulty: "Medium",
+  },
+  {
+    title: "Cut Subscriptions & Recurring",
+    description:
+      "Audit and cancel unused subscriptions — the average household wastes $133/mo",
+    monthlySavings: 133,
+    difficulty: "Easy",
+  },
+  {
+    title: "Automate Savings",
+    description:
+      "Set up automatic transfers to savings on payday — out of sight, out of mind",
+    monthlySavings: 250,
+    difficulty: "Easy",
+  },
+  {
+    title: "Negotiate Bills & Rates",
+    description:
+      "Call providers to negotiate lower rates on insurance, phone, internet, and credit cards",
+    monthlySavings: 150,
+    difficulty: "Easy",
+  },
 ];
 
 export const debtReductionImpact = (reductionPct: number) => ({
